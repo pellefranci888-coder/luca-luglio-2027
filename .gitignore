@@ -1,0 +1,4 @@
+# Restano solo su questo PC: non servono al sito
+.netlify
+.claude/
+_originali/

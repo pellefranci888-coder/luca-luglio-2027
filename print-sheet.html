@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Luglio 2027 — foglio di stampa</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7.5' fill='%23D92B2B'/><circle cx='8' cy='8' r='2.6' fill='%23141414'/></svg>">
+<style>
+  /* ════════════════ MISURE: si cambiano solo qui ════════════════ */
+  :root {
+    --dvd-height: 183mm;
+    --dvd-panel-width: 129.5mm;
+    --dvd-spine-width: 14mm;
+
+    --insert-width: 120mm;     /* mini-poster, entra nelle clip a sinistra */
+    --insert-height: 175mm;
+    --ticket-width: 120mm;
+    --ticket-height: 60mm;
+    --ticket-gap: 10mm;        /* tra i due biglietti */
+    --page2-gap: 15mm;         /* tra mini-poster e biglietti */
+  }
+
+  /* ════════════════ PALETTE, FONT, GRANA ════════════════ */
+  :root {
+    --cream: #F2EFE9;
+    --poppy: #D92B2B;
+    --cobalt: #1638A8;
+    --ink: #141414;
+    --display: "Anton", Impact, "Arial Narrow", sans-serif;
+    --mono: "Space Mono", "Courier New", monospace;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='768'%3E%3Cfilter id='d' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .08 0 0 0 0 .08 5 0 0 0 -2.5'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='0 .5 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cfilter id='l' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .94 0 0 0 0 .91 0 5 0 0 -2.6'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='0 .5 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23d)' opacity='.17'/%3E%3Crect width='100%25' height='100%25' filter='url(%23l)' opacity='.3'/%3E%3C/svg%3E");   /* 512×768 px = 135×203 mm: copre un pannello intero */
+    /* bordo di carta strappata: il lato alto è irregolare, gli altri dritti */
+    --torn-a: polygon(0% .51mm, 2.8% .07mm, 5.1% 0, 9.6% 0, 12.2% .33mm, 14.8% .02mm, 20.1% 0, 24.1% .47mm, 27% .81mm, 29.1% .47mm, 32.8% .61mm, 36% 1mm, 38.4% .55mm, 41.2% .73mm, 44.1% .38mm, 47.8% 0, 50.1% .4mm, 53.7% .18mm, 56.6% .26mm, 58.8% .64mm, 61.9% .55mm, 64.1% .47mm, 68.2% .26mm, 69.8% 0, 76.4% .18mm, 80.3% 0, 88% 0, 90.9% .27mm, 94.8% .34mm, 96.3% 0, 100% 0, 100% 100%, 0 100%);
+    --torn-b: polygon(0% .75mm, 3.7% .81mm, 8.3% .87mm, 12% .88mm, 14% 1.21mm, 16.9% .99mm, 20.9% 1.33mm, 24.4% .83mm, 26.7% 1.34mm, 28.8% 1.47mm, 32.4% .93mm, 34.7% .45mm, 37.4% .16mm, 41.1% .12mm, 44.2% .5mm, 47.1% .66mm, 49.9% .83mm, 53.8% .59mm, 56.5% 1.14mm, 58.5% 1.36mm, 61.4% 1.07mm, 65.2% .59mm, 68.3% .48mm, 71.4% .36mm, 72.6% .74mm, 77.2% .42mm, 81.6% .28mm, 85.8% .42mm, 87.5% .17mm, 92% 0, 93.4% .28mm, 96.4% 0, 100% 0, 100% 100%, 0 100%);
+    --burst: polygon(50% 0%, 57.6% 6.7%, 67.1% 3%, 72% 11.9%, 82.1% 11.7%, 83.7% 21.7%, 93.3% 25%, 91.3% 35%, 99.2% 41.3%, 94% 50%, 99.2% 58.7%, 91.3% 65%, 93.3% 75%, 83.7% 78.3%, 82.1% 88.3%, 72% 88.1%, 67.1% 97%, 57.6% 93.3%, 50% 100%, 42.4% 93.3%, 32.9% 97%, 28% 88.1%, 17.9% 88.3%, 16.3% 78.3%, 6.7% 75%, 8.7% 65%, .8% 58.7%, 6% 50%, .8% 41.3%, 8.7% 35%, 6.7% 25%, 16.3% 21.7%, 17.9% 11.7%, 28% 11.9%, 32.9% 3%, 42.4% 6.7%);
+  }
+
+  @font-face { font-family: "Anton"; src: url("assets/fonts/anton.woff2") format("woff2"); font-display: block; }
+  @font-face { font-family: "Space Mono"; src: url("assets/fonts/space-mono-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
+  @font-face { font-family: "Space Mono"; src: url("assets/fonts/space-mono-700.woff2") format("woff2"); font-weight: 700; font-display: block; }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: #8b8983; color: var(--ink); font-family: var(--mono); }
+  img { display: block; max-width: none; }
+  i, b, em { font-style: normal; font-weight: inherit; }
+
+  /* ════════════════ FOGLI A4 ════════════════ */
+  @page { size: A4 landscape; margin: 0; }
+
+  .sheet {
+    position: relative;
+    width: 297mm;
+    height: 210mm;
+    margin: 8mm auto;
+    overflow: hidden;
+    display: grid;
+    place-content: center;
+    background: #fff;
+    box-shadow: 0 2mm 8mm rgb(0 0 0 / .35);
+    break-inside: avoid;
+    break-after: page;
+  }
+  .sheet:last-of-type { break-after: auto; }
+
+  @media print {
+    .no-print { display: none !important; }
+    html, body { width: 297mm; background: #fff; }
+    .sheet { margin: 0; box-shadow: none; }
+  }
+
+  /* ════════════════ CROCINI DI TAGLIO E GUIDE DI PIEGA ════════════════ */
+  .page-1 {
+    --mark-gap: .4mm;
+    /* lunghezza ricavata dalle misure DVD: i crocini non superano mai i 10 mm dal bordo foglio */
+    --mark-x: clamp(.5mm, (297mm - 2 * var(--dvd-panel-width) - var(--dvd-spine-width)) / 2 - 10.3mm - var(--mark-gap), 4mm);
+    --mark-y: clamp(.5mm, (210mm - var(--dvd-height)) / 2 - 10.3mm - var(--mark-gap), 4mm);
+  }
+  .page-2 { --mark-gap: 1mm; --mark-x: 4mm; --mark-y: 3.5mm; }
+
+  .mark { position: absolute; width: 0; height: 0; }
+  .mark::before, .mark::after { content: ""; position: absolute; background: var(--ink); }
+  .mark::before { left: -.1mm; width: .2mm; height: var(--mark-y); }
+  .mark::after { top: -.1mm; height: .2mm; width: var(--mark-x); }
+  .tl, .tr { top: 0; }
+  .bl, .br { bottom: 0; }
+  .tl, .bl { left: 0; }
+  .tr, .br { right: 0; }
+  .tl::before, .tr::before { bottom: var(--mark-gap); }
+  .bl::before, .br::before { top: var(--mark-gap); }
+  .tl::after, .bl::after { right: var(--mark-gap); }
+  .tr::after, .br::after { left: var(--mark-gap); }
+
+  .fold {
+    position: absolute;
+    z-index: 9;
+    top: calc(-1 * (var(--mark-gap) + var(--mark-y)));
+    bottom: calc(-1 * (var(--mark-gap) + var(--mark-y)));
+    width: 0;
+    margin-left: -.13mm;
+    border-left: .26mm dashed rgb(20 20 20 / .5);
+  }
+
+  .slug { display: flex; justify-content: space-between; align-items: center; gap: 6mm; font-size: 1.85mm; line-height: 1; letter-spacing: .04em; white-space: nowrap; }
+  .ruler { position: relative; width: 50mm; height: 2mm; border: solid var(--ink); border-width: 0 .2mm; text-align: center; }
+  .ruler::before { content: ""; position: absolute; left: 0; right: 0; top: .9mm; height: .2mm; background: var(--ink); }
+  .ruler b { position: relative; padding: 0 1.2mm; background: #fff; }
+
+  /* ════════════════ ELEMENTI COMUNI ════════════════ */
+  .paper { position: relative; overflow: hidden; background: var(--cream); isolation: isolate; }
+  /* una sola immagine, mai ripetuta: in stampa Chrome rasterizza a 72 dpi gli sfondi a piastrelle */
+  .paper::after { content: ""; position: absolute; inset: 0; z-index: 5; background: var(--grain) 0 0 / 512px 768px no-repeat; pointer-events: none; }
+  @media screen { .paper::after { opacity: .55; } }     /* a 96 dpi la stessa grana sembra più pesante che su carta */
+  .over-grain { position: relative; z-index: 6; }
+
+  .poppy { position: absolute; }
+  .stage { position: absolute; overflow: hidden; }
+  .luca { position: absolute; bottom: -2px; }          /* ancorato al bordo basso */
+
+  /* lettere ritagliate: contorno crema come il ritaglio di Luca */
+  .cutout { -webkit-text-stroke: var(--cut) var(--cream); paint-order: stroke fill; }
+
+  .censor { display: inline-block; width: 6.2em; height: 1.12em; line-height: 1.12; vertical-align: -.2em; overflow: hidden; background: var(--ink); color: transparent; white-space: nowrap; }
+
+  /* ════════════════ PAGINA 1: COVER COMPLETA ════════════════ */
+  .cover {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--dvd-panel-width) var(--dvd-spine-width) var(--dvd-panel-width);
+    height: var(--dvd-height);
+  }
+  .cover > .slug { position: absolute; left: 4mm; right: 4mm; top: calc(100% + .9mm); }
+
+  .strip {
+    position: absolute;
+    z-index: 4;
+    left: 0; right: 0; bottom: 0;
+    height: 11mm;
+    display: grid;
+    place-items: center;
+    color: var(--cream);
+    font: 6.1mm/1 var(--display);
+    letter-spacing: .045em;
+    white-space: nowrap;
+  }
+
+  /* fronte */
+  .front .poppy { top: 0; right: 0; width: 146mm; }
+  .front .word-luca {
+    --cut: 2.6mm;
+    position: absolute;
+    z-index: 1;
+    top: 5.5mm; left: 6.5mm;
+    font: 46.4mm/1 var(--display);
+    color: var(--cobalt);
+    white-space: nowrap;
+  }
+  .front .stage { z-index: 2; inset: 0 0 41mm 0; }
+  .front .luca { left: 2mm; height: 94mm; }
+  .front .word-july {
+    position: absolute;
+    z-index: 3;
+    left: 0; right: 0; bottom: 11mm;
+    height: 32.5mm;
+    display: grid;
+    place-items: center;
+    font: 29.4mm/1 var(--display);
+    white-space: nowrap;
+  }
+  .front .word-july::before, .front .word-july::after { content: ""; position: absolute; inset: 0; z-index: -1; }
+  .front .word-july::before { background: #fff; clip-path: var(--torn-a); }
+  .front .word-july::after { background: var(--cream); clip-path: var(--torn-b); }
+  .front .strip { background: var(--cobalt); }
+
+  .badge {
+    position: absolute;
+    z-index: 4;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    color: var(--cream);
+    font: 5.7mm/1.08 var(--display);
+    letter-spacing: .03em;
+  }
+  .badge::before, .badge::after { content: ""; position: absolute; z-index: -1; clip-path: var(--burst); }
+  .badge::before { inset: -1.1mm; background: var(--cream); }
+  .badge::after { inset: 0; background: var(--ink); }
+  .badge span { display: block; }
+  .badge .sep { margin: .5mm 0 .4mm; color: var(--poppy); font-size: 3.4mm; }
+  .badge .alt { font-size: 4mm; }
+  .front .badge { right: 4.5mm; top: 51mm; width: 36mm; height: 36mm; transform: rotate(9deg); }
+
+  /* dorso */
+  .spine { display: grid; place-items: center; background: var(--cobalt); }
+  .spine p {
+    writing-mode: vertical-rl;
+    color: var(--cream);
+    font: 8.6mm/1 var(--display);
+    letter-spacing: .05em;
+    white-space: nowrap;
+  }
+
+  /* retro */
+  .back { padding: 8mm 8mm 0; }
+  .back .tagline { font-size: 3.05mm; font-weight: 700; line-height: 1; letter-spacing: .05em; color: var(--poppy); }
+  .back h2 { margin-top: 2.6mm; font: 400 14.6mm/1.1 var(--display); white-space: nowrap; }
+  .back h2 span { display: block; }
+  .back h2 .when { font-size: 20.6mm; line-height: 1.02; color: var(--cobalt); }
+
+  .film { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6mm; margin: 3.4mm -8mm 0; padding: 3.6mm 3mm; background: var(--ink); }
+  .film::before, .film::after {
+    content: "";
+    position: absolute;
+    left: 1.2mm; right: 0;
+    height: 1.7mm;
+    background: repeating-linear-gradient(90deg, var(--cream) 0 2.3mm, transparent 2.3mm 4.6mm);
+  }
+  .film::before { top: .95mm; }
+  .film::after { bottom: .95mm; }
+  .still { position: relative; height: 26mm; overflow: hidden; border-radius: .8mm; background: var(--cobalt); }
+  .still img { position: absolute; }
+
+  .plot { display: grid; grid-template-columns: 1fr 44mm; gap: 4.5mm; margin-top: 5.2mm; }
+  .synopsis { font-size: 2.95mm; line-height: 1.45; white-space: nowrap; }      /* gli a capo sono quelli scritti nel testo */
+  .synopsis p + p { margin-top: 2.1mm; }
+  .synopsis b { font-weight: 700; }
+  .synopsis i { display: inline-block; width: 20ch; }                            /* le due barre partono e finiscono allo stesso punto */
+  .synopsis .censor { width: 18mm; height: .95em; vertical-align: -.1em; }       /* stessa larghezza: la lunghezza dei nomi non si indovina */
+  .extras { position: relative; z-index: 0; padding: 4mm 3.2mm 2.8mm; color: var(--cream); }
+  .extras::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--poppy); clip-path: var(--torn-b); }
+  .extras h3 { font: 400 7.8mm/1.08 var(--display); }
+  .extras ul { margin-top: 2mm; list-style: none; font-size: 2.45mm; font-weight: 700; line-height: 1.42; }
+  .extras li { padding-left: 1.2em; text-indent: -1.2em; }
+  .extras li + li { margin-top: 1mm; }
+  .extras li span { display: inline-block; text-indent: 0; }
+
+  .specs { display: grid; grid-template-columns: 1fr 1.2fr 1.35fr .95fr; margin-top: 4.6mm; border: .45mm solid var(--ink); }
+  .specs div { padding: 1.4mm 1.7mm 1.2mm; }
+  .specs div + div { border-left: .45mm solid var(--ink); }
+  .specs dt { font-size: 1.95mm; line-height: 1.2; letter-spacing: .04em; }
+  .specs dd { margin-top: .7mm; font: 4mm/1.1 var(--display); white-space: nowrap; }
+  .legal { display: grid; grid-template-columns: auto 1fr auto; gap: 3mm; align-items: center; margin-top: 3mm; font-size: 2.45mm; font-weight: 700; line-height: 1.45; }
+  .globe { width: 12mm; height: 12mm; }
+  .barcode { width: 36mm; padding: 1.2mm 1.6mm .8mm; background: #fff; }
+  .barcode svg { display: block; width: 100%; height: 7mm; }
+  .barcode span { display: block; margin-top: .7mm; font-size: 2.35mm; line-height: 1.1; text-align: center; letter-spacing: .08em; white-space: nowrap; }
+  .back .strip { background: var(--poppy); }
+
+  /* ════════════════ PAGINA 2: CAVALLO DI TROIA + BIGLIETTI ════════════════ */
+  .spread { position: relative; display: flex; align-items: center; justify-content: center; gap: var(--page2-gap); }
+  .page-2 > .slug { position: absolute; left: 21mm; right: 21mm; bottom: 10.8mm; }
+  .slug span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .slug .ruler { flex: none; overflow: visible; }
+  .slug .is-placeholder { color: var(--poppy); font-weight: 700; }
+
+  .insert { position: relative; width: var(--insert-width); height: var(--insert-height); }
+  .insert .paper { width: 100%; height: 100%; }
+  .split { position: absolute; top: 0; bottom: 0; left: calc(var(--insert-width) + var(--page2-gap) / 2); width: 0; border-left: .26mm dashed rgb(20 20 20 / .35); }
+  .hide-poster .insert, .hide-poster .split { display: none; }
+
+  .insert .poppy {
+    width: 124mm;
+    right: -2mm; top: 45mm;
+    /* il papavero originale è tagliato dritto in alto: qui il bordo torna un petalo */
+    clip-path: polygon(0 0, 17% .3%, 24% 0, 31% 1.1%, 38% .5%, 46% 1.6%, 55% 1.2%, 62% 2.4%, 70% 2.3%, 78% 4.2%, 85% 5.4%, 90% 8.1%, 94.5% 10.6%, 97.2% 14.8%, 99.2% 19%, 100% 25%, 100% 100%, 0 100%);
+  }
+  .insert .kicker {
+    position: absolute;
+    z-index: 4;
+    top: 7mm; left: 5mm;
+    padding: 1.7mm 2.6mm 1.5mm;
+    background: var(--ink);
+    color: var(--cream);
+    font-size: 3.55mm;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    transform: rotate(-1.4deg);
+  }
+  .insert h2 { position: absolute; z-index: 1; left: 6mm; top: 17mm; font: 400 22mm/1 var(--display); white-space: nowrap; }
+  .insert h2 span { display: block; }
+  .insert h2 .big { --cut: 2.4mm; margin-top: -2mm; font-size: 57mm; line-height: 1; color: var(--cobalt); }
+  .insert .sub { position: absolute; z-index: 4; right: -1.5mm; top: 110mm; padding: 1.5mm 4mm 1.2mm 2.6mm; background: var(--ink); color: var(--cream); font: 5mm/1.2 var(--display); letter-spacing: .03em; white-space: nowrap; transform: rotate(-1.4deg); }
+  .insert .stage { z-index: 2; inset: 0 0 17mm 0; }
+  .insert .luca { left: -1mm; height: 84mm; }
+  .insert .strip { height: 17mm; background: var(--cobalt); font-size: 5.7mm; line-height: 1.2; text-align: center; }
+
+  .tickets { display: grid; gap: var(--ticket-gap); }
+  .ticket { position: relative; width: var(--ticket-width); height: var(--ticket-height); --stub: 38mm; --accent: var(--cobalt); --second: var(--poppy); }
+  .ticket.two { --accent: var(--poppy); --second: var(--cobalt); }
+  .ticket .paper { display: grid; grid-template: 9mm 1fr / 1fr var(--stub); width: 100%; height: 100%; }
+  .ticket .paper::before { content: ""; position: absolute; z-index: 7; inset: 0 -1.1mm; border: 0 dotted #fff; border-width: 0 2.2mm; }   /* bordi smerlati */
+  .ticket .fold { left: calc(100% - var(--stub)); }
+
+  .t-head { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto var(--stub); align-items: center; padding-left: 5mm; background: var(--accent); color: var(--cream); }
+  .t-head b { font: 5.3mm/1 var(--display); letter-spacing: .04em; }
+  .t-head span { padding-right: 4mm; font-size: 2.5mm; font-weight: 700; letter-spacing: .04em; }
+  .t-head em { font: 5.3mm/1 var(--display); letter-spacing: .06em; text-align: center; }
+
+  .t-main { position: relative; overflow: hidden; padding: 2mm 4mm 0 5mm; }
+  .t-main .poppy { right: -1mm; top: 34.4mm; width: 32mm; transform: rotate(90deg); }   /* i lati tagliati dritti finiscono fuori dal biglietto */
+  .t-main > :not(.poppy) { position: relative; }
+  .t-date { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 2.8mm; font-family: var(--display); line-height: 1; white-space: nowrap; }
+  .t-date .day { font-size: 26.5mm; line-height: .98; color: var(--second); }
+  .t-date .rest { font-size: 9.4mm; line-height: 1.16; }
+  .t-date .rest span { display: block; }
+  .t-data { margin-top: 2mm; font-size: 2.55mm; font-weight: 700; line-height: 1.7; }
+  .t-data div { display: grid; grid-template-columns: 16.5mm 1fr; align-items: baseline; }
+  .t-data dt, .t-main small { font-size: 1.85mm; font-weight: 400; letter-spacing: .04em; }
+  .t-main small { display: block; margin-top: 1.9mm; line-height: 1; }
+
+  .t-stub { position: relative; z-index: 6; display: grid; align-content: center; justify-items: center; gap: 2mm; }
+  .t-stub::before, .t-stub::after { content: ""; position: absolute; left: -1.9mm; width: 3.8mm; height: 3.8mm; border-radius: 50%; background: #fff; }   /* tacche dello strappo */
+  .t-stub::before { top: -10.9mm; }
+  .t-stub::after { bottom: -1.9mm; }
+  .qr { width: 29mm; height: 29mm; background: #fff; }
+  .qr svg { display: block; width: 100%; height: 100%; }
+  .t-stub p { font: 4.1mm/1.14 var(--display); letter-spacing: .04em; text-align: center; }
+
+  /* ════════════════ BARRA COMANDI (solo a schermo) ════════════════ */
+  .bar { position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.15fr); gap: 8px 28px; align-items: center; padding: 12px 20px; background: var(--ink); color: var(--cream); font-size: 13px; line-height: 1.45; }
+  .bar-url { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: center; }
+  .bar-url input { width: 100%; padding: 7px 9px; border: 2px solid var(--cream); border-radius: 0; background: var(--cream); color: var(--ink); font: 700 14px/1.2 var(--mono); }
+  .bar-check { display: flex; gap: 9px; align-items: flex-start; cursor: pointer; }
+  .bar-check input { flex: none; width: 17px; height: 17px; margin-top: 1px; accent-color: var(--poppy); }
+  .bar b { font-weight: 700; }
+  .bar :focus-visible { outline: 3px solid var(--poppy); outline-offset: 2px; }
+  .bar output { overflow-wrap: anywhere; }
+  .bar output a { color: inherit; }
+  .bar output.warn { color: #ff9c92; font-weight: 700; }
+  @media (max-width: 760px) { .bar { grid-template-columns: 1fr; position: static; } }
+</style>
+</head>
+<body>
+
+<header class="bar no-print">
+  <label class="bar-url">
+    <b>LIVE_URL</b>
+    <input id="live-url" type="url" inputmode="url" autocomplete="off" spellcheck="false" aria-describedby="url-status">
+  </label>
+  <label class="bar-check">
+    <input id="hide-poster" type="checkbox">
+    <span>Nascondi mini-poster su Pagina 2 (stampa solo biglietti per risparmiare inchiostro)</span>
+  </label>
+  <output id="url-status" for="live-url"></output>
+  <p><b>Cavallo di Troia</b> = stampa solo Pagina 2 | <b>Cover Custom</b> = stampa Pagina 1 + Pagina 2.<br>Scala 100, «Grafica in background» attiva. Poi misura il righello: 50 mm esatti.</p>
+</header>
+
+<!-- ═══════════════════════ PAGINA 1 · OPZIONE A: COVER COMPLETA ═══════════════════════ -->
+<section class="sheet page-1" aria-label="Pagina 1: cover DVD completa">
+  <div class="cover">
+
+    <!-- RETRO -->
+    <article class="paper back">
+      <p class="tagline">DAL 3 LUGLIO NELLE MIGLIORI LAVANDERIE</p>
+      <h2><span class="when">LUGLIO 2027 —</span> <span>L'UOMO SOTTO PALCO</span></h2>
+
+      <div class="film" aria-hidden="true">
+        <div class="still"><img src="assets/luca-cutout.png" alt="" style="width: 62mm; left: -13mm; top: -5.4mm"></div>
+        <div class="still"><img src="assets/poppy-bg.png" alt="" style="width: 118mm; right: -3mm; top: -78mm"></div>
+        <div class="still" style="background: var(--poppy)"><img src="assets/luca-cutout.png" alt="" style="width: 104mm; left: -3mm; top: -1mm"></div>
+      </div>
+
+      <div class="plot">
+        <div class="synopsis">
+          <p><b>MISSIONE #0727 // OMISSIS</b></p>
+          <p><i>03.07 › Contatto con</i> <span class="censor">██████████</span><br>
+             <i>10.07 › Impatto con</i> <span class="censor">██████████</span></p>
+          <p>Base di lancio: Lavanderia a<br>
+             Vapore. Rientro non garantito.</p>
+          <p><b>NOTA DI SICUREZZA:</b><br>
+             nomi oscurati perché il soggetto<br>
+             legge sempre il retro prima di<br>
+             aprire la custodia.</p>
+        </div>
+        <section class="extras">
+          <h3>CONTENUTI SPECIALI</h3>
+          <ul>
+            <li>• 2 Serate Live <span>(03.07 &amp; 10.07.2027)</span></li>
+            <li>• Sblocco interattivo all'interno</li>
+            <li>• Bonus track su WhatsApp</li>
+          </ul>
+        </section>
+      </div>
+
+      <dl class="specs">
+        <div><dt>FORMATO:</dt> <dd>LIVE STEREO</dd></div>
+        <div><dt>ZONA:</dt> <dd>COLLEGNO (TO)</dd></div>
+        <div><dt>DESTINATARIO:</dt> <dd>LUCA PELLEGRINO</dd></div>
+        <div><dt>SPOILER:</dt> <dd>ASSENTI</dd></div>
+      </dl>
+
+      <div class="legal">
+        <svg class="globe" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#141414" stroke-width="1.5"><circle cx="20" cy="20" r="18.5"/><ellipse cx="20" cy="20" rx="9" ry="18.5"/><path d="M1.5 20h37M4.5 10.5h31M4.5 29.5h31"/></g><rect x="9" y="12.5" width="22" height="15" fill="#141414"/><text x="20" y="24.6" text-anchor="middle" font-family="Anton" font-size="12.5" letter-spacing=".5" fill="#F2EFE9">TO</text></svg>
+        <p>ATTENZIONE: questo DVD<br>non contiene un DVD.</p>
+        <!-- codice a barre decorativo: le cifre sono solo le due date -->
+        <div class="barcode" aria-hidden="true"><svg viewBox="0 0 96 30" preserveAspectRatio="none" shape-rendering="crispEdges"><path fill="#141414" d="M0 0h1v30h-1zM3 0h1v30h-1zM5 0h3v30h-3zM10 0h2v30h-2zM13 0h2v30h-2zM16 0h1v30h-1zM20 0h1v30h-1zM23 0h1v30h-1zM27 0h1v30h-1zM30 0h1v30h-1zM32 0h1v30h-1zM35 0h2v30h-2zM40 0h1v30h-1zM42 0h3v30h-3zM47 0h1v30h-1zM49 0h2v30h-2zM53 0h2v30h-2zM56 0h2v30h-2zM60 0h3v30h-3zM65 0h2v30h-2zM68 0h1v30h-1zM70 0h1v30h-1zM73 0h1v30h-1zM77 0h1v30h-1zM80 0h2v30h-2zM84 0h2v30h-2zM87 0h1v30h-1zM90 0h2v30h-2zM93 0h1v30h-1z"/></svg><span>03072027 10072027</span></div>
+      </div>
+
+      <p class="strip">APRI LA CUSTODIA PER TOGLIERE GLI OMISSIS</p>
+    </article>
+
+    <!-- DORSO -->
+    <div class="paper spine"><p class="over-grain">LUCA // LUGLIO 2027 — SPECIAL EDITION</p></div>
+
+    <!-- FRONTE -->
+    <article class="paper front">
+      <img class="poppy" src="assets/poppy-bg.png" alt="Papavero rosso con la sagoma blu che annaffia">
+      <h1>
+        <span class="word-luca cutout">LUCA'S</span>
+        <span class="word-july">JULY 2027</span>
+      </h1>
+      <div class="stage"><img class="luca" src="assets/luca-cutout.png" alt="Luca con le mani alzate"></div>
+      <p class="badge"><span>EDIZIONE</span> <span>SPECIALE</span> <span class="sep">//</span> <span class="alt">MYSTERY LIVE</span></p>
+      <p class="strip">PARCO DELLA CERTOSA • COLLEGNO (TO)</p>
+    </article>
+
+    <i class="mark tl"></i><i class="mark tr"></i><i class="mark bl"></i><i class="mark br"></i>
+    <i class="fold" style="left: var(--dvd-panel-width)"></i>
+    <i class="fold" style="left: calc(var(--dvd-panel-width) + var(--dvd-spine-width))"></i>
+    <div class="slug"><span class="ruler"><b>50 mm</b></span><span>PAG. 1: COVER CUSTOM (RETRO | DORSO | FRONTE)</span></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ PAGINA 2 · OPZIONE B: CAVALLO DI TROIA + BIGLIETTI ═══════════════════════ -->
+<section class="sheet page-2" aria-label="Pagina 2: mini-poster e biglietti">
+  <div class="spread">
+
+    <div class="insert">
+      <article class="paper">
+        <img class="poppy" src="assets/poppy-bg.png" alt="Papavero rosso con la sagoma blu che annaffia">
+        <p class="kicker">PLOT TWIST: NON È UN DOCUMENTARIO SULLA LUNA</p>
+        <h2><span>BUON NATALE</span> <span class="big cutout">LUCA</span></h2>
+        <div class="stage"><img class="luca" src="assets/luca-cutout.png" alt="Luca con le mani alzate"></div>
+        <p class="sub">LUGLIO 2027 • COLLEGNO (TO)</p>
+        <p class="strip">SCANSIONA I BIGLIETTI A DESTRA<br>PER SCOPRIRE CHI SUONA →</p>
+      </article>
+      <i class="mark tl"></i><i class="mark tr"></i><i class="mark bl"></i><i class="mark br"></i>
+    </div>
+    <i class="split"></i>
+
+    <div class="tickets">
+      <article class="ticket one">
+        <div class="paper">
+          <p class="t-head"><b>FLOWERS FESTIVAL 2027</b> <span>CONCERTO #01</span> <em>1 DI 2</em></p>
+          <div class="t-main">
+            <img class="poppy" src="assets/poppy-bg.png" alt="">
+            <p class="t-date"><span class="day">03</span> <span class="rest"><span>LUGLIO 2027</span> <span>— ORE 22:00</span></span></p>
+            <dl class="t-data">
+              <div><dt>LUOGO</dt><dd>LAVANDERIA A VAPORE • COLLEGNO (TO)</dd></div>
+              <div><dt>INTESTATARIO</dt><dd>LUCA PELLEGRINO</dd></div>
+              <div><dt>ARTISTA</dt><dd><span class="censor">██████████</span></dd></div>
+            </dl>
+            <small>NON VALIDO PER L'INGRESSO</small>
+          </div>
+          <div class="t-stub"><div class="qr" role="img" aria-label="Codice QR della pagina del regalo"></div><p>SCANSIONA<br>PER SBLOCCARE</p></div>
+        </div>
+        <i class="mark tl"></i><i class="mark tr"></i><i class="mark bl"></i><i class="mark br"></i><i class="fold"></i>
+      </article>
+
+      <article class="ticket two">
+        <div class="paper">
+          <p class="t-head"><b>FLOWERS FESTIVAL 2027</b> <span>CONCERTO #02</span> <em>2 DI 2</em></p>
+          <div class="t-main">
+            <img class="poppy" src="assets/poppy-bg.png" alt="">
+            <p class="t-date"><span class="day">10</span> <span class="rest"><span>LUGLIO 2027</span> <span>— ORE 22:00</span></span></p>
+            <dl class="t-data">
+              <div><dt>LUOGO</dt><dd>LAVANDERIA A VAPORE • COLLEGNO (TO)</dd></div>
+              <div><dt>INTESTATARIO</dt><dd>LUCA PELLEGRINO</dd></div>
+              <div><dt>ARTISTA</dt><dd><span class="censor">██████████</span></dd></div>
+            </dl>
+            <small>NON VALIDO PER L'INGRESSO</small>
+          </div>
+          <div class="t-stub"><div class="qr" role="img" aria-label="Codice QR della pagina del regalo"></div><p>SCANSIONA<br>PER SBLOCCARE</p></div>
+        </div>
+        <i class="mark tl"></i><i class="mark tr"></i><i class="mark bl"></i><i class="mark br"></i><i class="fold"></i>
+      </article>
+    </div>
+  </div>
+  <div class="slug"><span class="ruler"><b>50 mm</b></span><span id="slug-url"></span></div>
+</section>
+
+<script src="assets/qrcode.js"></script>
+<script>
+  // Indirizzo del sito pubblicato: finisce nei QR. Si può cambiare anche dalla barra in alto.
+  const DEFAULT_LIVE_URL = "https://pellefranci888-coder.github.io/luca-luglio-2027/";
+
+  const input = document.getElementById("live-url");
+  const status = document.getElementById("url-status");
+  const slug = document.getElementById("slug-url");
+
+  // QR vettoriale: un solo <path>, nitido a qualsiasi risoluzione di stampa.
+  function qrSvg(text) {
+    let qr;
+    for (const level of ["Q", "M", "L"]) {           // scende di livello solo se l'URL è lunghissimo
+      try { qr = qrcode(0, level); qr.addData(text); qr.make(); break; } catch { qr = null; }
+    }
+    if (!qr) return "";
+    const n = qr.getModuleCount(), quiet = 4;
+    let d = "";
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        if (!qr.isDark(r, c)) continue;
+        let run = 1;
+        while (c + run < n && qr.isDark(r, c + run)) run++;
+        d += `M${c + quiet} ${r + quiet}h${run}v1h-${run}z`;
+        c += run;
+      }
+    }
+    const size = n + quiet * 2;
+    return `<svg viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges" aria-hidden="true"><path fill="#141414" d="${d}"/></svg>`;
+  }
+
+  function problemWith(url) {
+    if (url === DEFAULT_LIVE_URL && url.includes("REPLACE")) return "QR ancora sul segnaposto: incolla l'indirizzo del sito prima di stampare.";
+    let parsed;
+    try { parsed = new URL(url); } catch { return "Indirizzo non valido: controlla di averlo incollato tutto."; }
+    if (!parsed.hostname.includes(".")) return "Indirizzo non valido: controlla di averlo incollato tutto.";
+    if (parsed.pathname.includes("print-sheet")) return "Questo è il foglio di stampa: serve l'indirizzo della pagina del regalo.";
+    return "";
+  }
+
+  function update() {
+    let url = input.value.trim() || DEFAULT_LIVE_URL;
+    if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+
+    const svg = qrSvg(url);
+    document.querySelectorAll(".qr").forEach((el) => { el.innerHTML = svg; });
+
+    const problem = problemWith(url);
+    status.classList.toggle("warn", Boolean(problem));
+    slug.classList.toggle("is-placeholder", Boolean(problem));
+    if (problem) {
+      status.textContent = problem;
+      slug.textContent = "NON STAMPARE: " + problem;
+    } else {
+      const link = Object.assign(document.createElement("a"), { href: url, target: "_blank", rel: "noopener", textContent: url });
+      status.replaceChildren("I QR portano a ", link);
+      slug.textContent = "PAG. 2: CAVALLO DI TROIA + BIGLIETTI. QR: " + url;
+    }
+  }
+
+  input.value = DEFAULT_LIVE_URL;
+  input.addEventListener("input", update);
+  input.addEventListener("focus", () => input.select());
+  update();
+
+  // In stampa Chrome rasterizza anche i filtri SVG a 72 dpi e la grana uscirebbe a quadretti:
+  // disegno lo stesso fractalNoise una volta sola a ~290 dpi e lo riuso come immagine.
+  const root = document.documentElement;
+  const grain = new Image();
+  grain.onload = () => {
+    const canvas = Object.assign(document.createElement("canvas"), { width: 1536, height: 2304 });
+    canvas.getContext("2d").drawImage(grain, 0, 0, 1536, 2304);
+    canvas.toBlob((blob) => blob && root.style.setProperty("--grain", `url(${URL.createObjectURL(blob)})`));
+  };
+  grain.src = getComputedStyle(root).getPropertyValue("--grain").trim().replace(/^url\(["']?|["']?\)$/g, "");
+
+  const hidePoster = document.getElementById("hide-poster");
+  const applyPoster = () => document.body.classList.toggle("hide-poster", hidePoster.checked);
+  hidePoster.addEventListener("change", applyPoster);
+  applyPoster();                                      // alcuni browser ricordano la spunta dopo il refresh
+</script>
+</body>
+</html>

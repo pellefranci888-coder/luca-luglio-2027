@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buon Natale Luca</title>
+<!-- titolo e descrizione compaiono nell'anteprima di WhatsApp: niente spoiler qui -->
+<meta name="description" content="FLOWERS FESTIVAL 2027 // EDIZIONE SPECIALE">
+<meta property="og:title" content="Buon Natale Luca">
+<meta property="og:description" content="FLOWERS FESTIVAL 2027 // EDIZIONE SPECIALE">
+<meta name="robots" content="noindex, nofollow">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#F2EFE9">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7.5' fill='%23D92B2B'/><circle cx='8' cy='8' r='2.6' fill='%23141414'/></svg>">
+<style>
+  @font-face { font-family: "Anton"; src: url("assets/fonts/anton.woff2") format("woff2"); font-display: swap; }
+  @font-face { font-family: "Space Mono"; src: url("assets/fonts/space-mono-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Space Mono"; src: url("assets/fonts/space-mono-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+  :root {
+    --cream: #F2EFE9;
+    --poppy: #D92B2B;
+    --cobalt: #1638A8;
+    --ink: #141414;
+    --display: "Anton", Impact, "Arial Narrow", sans-serif;
+    --mono: "Space Mono", "Courier New", monospace;
+    --gutter: 16px;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='d' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .08 0 0 0 0 .08 5 0 0 0 -2.5'/%3E%3C/filter%3E%3Cfilter id='l' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .94 0 0 0 0 .91 0 5 0 0 -2.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23d)' opacity='.15'/%3E%3Crect width='100%25' height='100%25' filter='url(%23l)' opacity='.2'/%3E%3C/svg%3E");
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--cream); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { background: var(--cream); color: var(--ink); font-family: var(--mono); overflow-x: hidden; }
+  main { overflow-x: clip; }                /* i coriandoli non devono allargare la pagina: Android la rimpicciolirebbe */
+  @supports not (overflow-x: clip) { main { overflow: hidden; } }
+  img { display: block; max-width: none; }
+  i, b { font-style: normal; font-weight: inherit; }
+  [hidden] { display: none !important; }
+  .sr-only { position: absolute; top: 0; left: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* grana da serigrafia sopra tutta la pagina */
+  body::after { content: ""; position: fixed; inset: 0; z-index: 50; background: var(--grain) 0 0 / 240px 240px; pointer-events: none; }
+
+  /* ═══════════ TESTATA ═══════════ */
+  .hero { --u: 1vw; position: relative; overflow: hidden; }
+  .hero-poppy { position: absolute; z-index: 0; top: 0; right: calc(-20 * var(--u)); width: calc(94 * var(--u)); }
+  .hero h1 { position: relative; z-index: 1; padding: calc(4 * var(--u)) var(--gutter) calc(3 * var(--u)); font: 400 calc(19 * var(--u))/1 var(--display); white-space: nowrap; }
+  .hero h1 span { display: block; }
+  .hero h1 .name { font-size: calc(39 * var(--u)); line-height: .98; color: var(--cobalt); -webkit-text-stroke: calc(2 * var(--u)) var(--cream); paint-order: stroke fill; }
+  .hero-stage { position: absolute; z-index: 2; inset: 0; overflow: hidden; pointer-events: none; }
+  .hero-luca { position: absolute; bottom: -2px; right: calc(-6.5 * var(--u)); height: calc(43 * var(--u)); width: auto; }
+  .hero-sub { padding: 9px var(--gutter) 8px; background: var(--cobalt); color: var(--cream); font-size: min(3.42vw, 19px); font-weight: 700; line-height: 1.3; text-align: center; white-space: nowrap; }
+
+  /* ═══════════ CARTE DA GRATTARE ═══════════ */
+  .cards { display: grid; gap: 26px; max-width: 1160px; margin: 0 auto; padding: 24px var(--gutter) 44px; }
+  .card { min-width: 0; }
+  .card h2 { margin-bottom: 8px; font: 400 min(7.4vw, 38px)/1.15 var(--display); white-space: nowrap; }
+  .card h2 b { color: var(--poppy); }
+
+  .scratch { position: relative; height: 250px; border: 3px solid var(--ink); background: var(--cobalt); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .scratch canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    touch-action: none;                 /* il dito gratta, la pagina non scorre */
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    cursor: crosshair;
+    transition: opacity .7s ease;
+  }
+  .scratch canvas.is-gone { opacity: 0; pointer-events: none; }
+
+  /* sotto lo strato: invisibile finché il canvas non è pronto a coprirlo */
+  .prize { position: absolute; inset: 0; display: grid; grid-template-rows: 1fr auto; overflow: hidden; visibility: hidden; container-type: inline-size; }
+  .is-armed .prize, .is-unlocked .prize { visibility: visible; }
+  .prize:focus { outline: none; }
+  .prize:focus-visible { outline: 4px solid var(--cobalt); outline-offset: 5px; }
+  .artist { position: relative; align-self: center; justify-self: center; font: 38vw/1 var(--display); text-align: center; white-space: nowrap; }
+  .artist span { display: block; }
+  .info { position: relative; padding: 8px 12px 9px; background: var(--cream); font-size: 12.5px; line-height: 1.42; }
+  .info b { display: block; font-weight: 700; }
+
+  .prize-red { background: var(--poppy); }
+  .prize-red::before { content: ""; position: absolute; inset: 0; background: url("assets/poppy-bg-web.webp") 42% 30% / 250% auto; }
+  .prize-red .artist { font-size: 38cqw; color: var(--cream); }
+  .prize-cream { background: var(--cream); }
+  .prize-cream::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, var(--cobalt) 1.6px, transparent 2px) 0 0 / 9px 9px; -webkit-mask-image: linear-gradient(200deg, #000, transparent 62%); mask-image: linear-gradient(200deg, #000, transparent 62%); }
+  .prize-cream .artist { justify-self: start; margin-left: 4%; text-align: left; font-size: 22vw; font-size: 24cqw; line-height: .96; color: var(--poppy); -webkit-text-stroke: 7px var(--cream); paint-order: stroke fill; }
+  .prize-cream .info { background: var(--ink); color: var(--cream); }
+
+  .stamp { position: absolute; z-index: 3; right: -7px; bottom: 54px; padding: 4px 8px 3px; border: 3px solid var(--cobalt); background: var(--cream); color: var(--cobalt); font: 15px/1.1 var(--display); letter-spacing: .06em; opacity: 0; transform: rotate(-5deg) scale(1.9); pointer-events: none; }
+  .is-unlocked .stamp { opacity: 1; transform: rotate(-5deg); transition: opacity .12s .45s, transform .28s cubic-bezier(.3, 1.5, .5, 1) .45s; }
+
+  .spotify { display: none; }
+  .is-unlocked .spotify { display: block; }          /* il player mostra il nome: compare solo a carta grattata */
+  .spotify iframe { display: block; width: 100%; margin-top: 12px; border: 0; border-radius: 0; }
+
+  .fallback { display: block; min-height: 44px; margin: 4px auto 0; padding: 8px 14px; border: 0; background: none; color: var(--ink); font: 400 13px/1.3 var(--mono); text-decoration: underline; text-underline-offset: 3px; touch-action: manipulation; cursor: pointer; }
+  .fallback:focus-visible { outline: 3px solid var(--cobalt); outline-offset: -3px; }
+  .is-unlocked .fallback { visibility: hidden; }
+
+  /* coriandoli */
+  .confetti { position: absolute; z-index: 4; left: 50%; top: 50%; pointer-events: none; }
+  .confetti i { position: absolute; width: var(--w); height: var(--h); background: var(--c); opacity: 0; animation: burst 1.5s var(--d) cubic-bezier(.2, .7, .4, 1); }
+  @keyframes burst {
+    0% { opacity: 1; transform: translate(-50%, -50%) scale(.3); }
+    45% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(calc(var(--r) * .6)); animation-timing-function: ease-in; }
+    100% { opacity: 0; transform: translate(calc(var(--x) * 1.18), calc(var(--y) + 150px)) rotate(var(--r)); }
+  }
+
+  /* ═══════════ GRAN FINALE ═══════════ */
+  .finale { position: relative; padding: 46px 0 58px; background: var(--ink); color: var(--cream); overflow: hidden; }
+  .finale::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 13px; background: var(--cream); clip-path: polygon(0 0, 100% 0, 100% 55%, 96% 80%, 92% 52%, 87% 88%, 82% 60%, 76% 74%, 71% 42%, 66% 82%, 60% 58%, 54% 96%, 49% 66%, 43% 78%, 38% 44%, 32% 86%, 27% 62%, 21% 92%, 15% 54%, 10% 82%, 5% 48%, 0 78%); }
+  .frame { position: relative; max-width: min(1180px, max(118vh, 480px)); margin: 0 auto; padding: 44px 8px; }
+  .frame::before, .frame::after { content: ""; position: absolute; left: 0; right: 0; height: 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='20'%3E%3Crect x='6' width='20' height='20' rx='4' fill='%23F2EFE9'/%3E%3C/svg%3E") 50% 0 / 32px 20px repeat-x; }
+  .frame::before { top: 0; }
+  .frame::after { bottom: 0; }
+  .edge { position: absolute; left: 14px; right: 14px; display: flex; justify-content: space-between; color: var(--poppy); font-size: 10px; font-weight: 700; line-height: 1; letter-spacing: .08em; }
+  .edge.up { top: 27px; }
+  .edge.down { bottom: 27px; }
+  .frame img { width: 100%; height: auto; border-radius: 5px; }
+  .finale figcaption { padding: 22px var(--gutter) 0; font: 400 min(15.4vw, 132px)/1.06 var(--display); text-align: center; white-space: nowrap; }
+  .finale figcaption span { display: block; }
+  .finale figcaption .when { color: var(--poppy); }
+  .finale .note { padding: 16px var(--gutter) 0; font-size: 13.5px; line-height: 1.55; text-align: center; }
+
+  .finale figure, .finale .note { opacity: 0; transform: translateY(28px); }
+  .finale .frame img { filter: grayscale(1) contrast(.35) brightness(1.7); }     /* foto ancora da sviluppare */
+  .finale .tick { opacity: 0; }
+  .finale.is-on figure, .finale.is-on .note { opacity: 1; transform: none; transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1); }
+  .finale.is-on .frame img { filter: none; transition: filter 2.6s ease .7s; }
+  .finale.is-on .note { transition-delay: 1.6s; }
+  .finale.is-on .tick { opacity: 1; transition: opacity .2s calc(2.4s + var(--i) * .7s); }
+
+  /* ═══════════ SCHERMI LARGHI ═══════════ */
+  @media (min-width: 760px) {
+    :root { --gutter: 32px; }
+    .hero { --u: min(.46vw, 6.6px); }
+    .hero-poppy { right: 0; width: min(56vw, 800px); }
+    .hero h1 { padding-left: max(var(--gutter), calc((100vw - 1160px) / 2 + var(--gutter))); }
+    .hero-luca { right: max(4vw, calc((100vw - 1160px) / 2 + 40px)); height: calc(63 * var(--u)); }
+    .cards { grid-template-columns: 1fr 1fr; gap: 40px; padding-top: 40px; }
+    .card h2 { font-size: min(3.35vw, 38px); }
+    .scratch { height: clamp(270px, 27vw, 330px); }
+    .prize-red .artist { font-size: 34cqw; }
+    .info { font-size: 14px; }
+    .stamp { bottom: 40px; font-size: 20px; }
+    .finale { padding-top: 64px; }
+    .finale .note { font-size: 16px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01s !important; transition-delay: 0s !important; animation-duration: .01s !important; }
+  }
+</style>
+<noscript><style>.prize { visibility: visible !important; } .scratch canvas, .fallback { display: none !important; }</style></noscript>
+</head>
+<body>
+<p class="sr-only" role="status" id="announce"></p>
+
+<header class="hero">
+  <img class="hero-poppy" src="assets/poppy-bg-web.webp" width="900" height="923" alt="">
+  <h1><span>BUON NATALE</span> <span class="name">LUCA</span></h1>
+  <div class="hero-stage"><img class="hero-luca" src="assets/luca-cutout-web.webp" width="760" height="840" alt="Luca con le mani alzate"></div>
+</header>
+<p class="hero-sub">FLOWERS FESTIVAL 2027 // EDIZIONE SPECIALE</p>
+
+<main>
+  <div class="cards">
+
+    <!-- ═══════════ CONCERTO #01 ═══════════ -->
+    <section class="card">
+      <h2><b>CONCERTO #01</b> — 03 LUGLIO 2027</h2>
+      <div class="scratch">
+        <div class="prize prize-red" tabindex="-1" aria-hidden="true">
+          <p class="artist">RARES</p>
+          <p class="info"><b>3 Luglio 2027, ore 22:00</b> Lavanderia a Vapore, Parco della Certosa, Collegno (TO)</p>
+        </div>
+        <canvas aria-hidden="true"></canvas>
+        <span class="stamp" aria-hidden="true">SBLOCCATO</span>
+      </div>
+      <div class="spotify">
+        <!-- SPOTIFY, concerto #01
+             1. Su Spotify: pagina dell'artista > Condividi > Incorpora artista.
+             2. Metti l'ID che trovi nel codice al posto di REPLACE_WITH_SPOTIFY_ID.
+             3. Cancella le due righe "ATTIVA" qui sotto. Il player resta nascosto finché la carta non è grattata. -->
+        <!-- ATTIVA
+        <iframe src="https://open.spotify.com/embed/artist/REPLACE_WITH_SPOTIFY_ID?theme=0" title="Rares su Spotify" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+        ATTIVA -->
+      </div>
+      <button class="fallback" type="button">Tocca se non gratta</button>
+    </section>
+
+    <!-- ═══════════ CONCERTO #02 ═══════════ -->
+    <section class="card">
+      <h2><b>CONCERTO #02</b> — 10 LUGLIO 2027</h2>
+      <div class="scratch">
+        <div class="prize prize-cream" tabindex="-1" aria-hidden="true">
+          <p class="artist"><span>TONY</span> <span>PITONY</span></p>
+          <p class="info"><b>10 Luglio 2027, ore 22:00</b> Lavanderia a Vapore, Parco della Certosa, Collegno (TO)</p>
+        </div>
+        <canvas aria-hidden="true"></canvas>
+        <span class="stamp" aria-hidden="true">SBLOCCATO</span>
+      </div>
+      <div class="spotify">
+        <!-- SPOTIFY, concerto #02: stessi tre passaggi della carta sopra. -->
+        <!-- ATTIVA
+        <iframe src="https://open.spotify.com/embed/artist/REPLACE_WITH_SPOTIFY_ID?theme=0" title="Tony Pitony su Spotify" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+        ATTIVA -->
+      </div>
+      <button class="fallback" type="button">Tocca se non gratta</button>
+    </section>
+  </div>
+
+  <!-- ═══════════ GRAN FINALE: compare quando entrambe le carte sono grattate ═══════════ -->
+  <section class="finale" hidden>
+    <figure>
+      <div class="frame">
+        <p class="edge up" aria-hidden="true"><span>FLOWERS 2027</span><span>03.07</span><span>10.07</span></p>
+        <img src="assets/reveal-surf.jpg" width="1600" height="1066" decoding="async" fetchpriority="low" alt="Fotomontaggio: Rares fa surf in piedi sulla schiena di Tony Pitony">
+        <p class="edge down" aria-hidden="true"><span>COLLEGNO (TO)</span><span>27</span><span>27A</span></p>
+      </div>
+      <figcaption><span>CI VEDIAMO</span> <span class="when">A LUGLIO 2027</span></figcaption>
+    </figure>
+    <p class="note">(I PDF ufficiali arrivano su WhatsApp tra <span class="tick" style="--i: 0">3...</span> <span class="tick" style="--i: 1">2...</span> <span class="tick" style="--i: 2">1...</span>)</p>
+  </section>
+</main>
+
+<script>
+(() => {
+  "use strict";
+
+  const THRESHOLD = 0.45;            // quota grattata che sblocca la carta
+  const CHECK_EVERY = 140;           // ms tra una lettura dell'alpha e l'altra
+  const COLORS = { cream: "#F2EFE9", poppy: "#D92B2B", cobalt: "#1638A8", ink: "#141414" };
+
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+  const cards = [...document.querySelectorAll(".card")];
+  const finale = document.querySelector(".finale");
+  const announce = document.getElementById("announce");
+  const unlocked = new Set();
+
+  /* ─────────── strato da grattare ─────────── */
+
+  function paintLayer(ctx, w, h) {
+    ctx.fillStyle = COLORS.cobalt;
+    ctx.fillRect(0, 0, w, h);
+
+    // trama fitta da gratta e vinci
+    ctx.save();
+    ctx.translate(w / 2, h / 2);
+    ctx.rotate(-0.24);
+    ctx.font = '700 11px "Space Mono", monospace';
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "rgba(242, 239, 233, .15)";
+    const line = "FLOWERS FESTIVAL 2027 // ";
+    const step = ctx.measureText(line).width;
+    const reach = Math.hypot(w, h) / 2 + step;
+    for (let y = -reach, row = 0; y < reach; y += 18, row++) {
+      for (let x = -reach - (row % 2) * step * 0.5; x < reach; x += step) ctx.fillText(line, x, y);
+    }
+    ctx.restore();
+
+    // puntini di inchiostro mancante e in eccesso
+    for (const ink of ["rgba(242, 239, 233, .2)", "rgba(20, 20, 20, .26)"]) {
+      ctx.fillStyle = ink;
+      for (let i = (w * h) / 32; i > 0; i--) {
+        const s = Math.random() < 0.9 ? 1 : 1.8;
+        ctx.fillRect(Math.random() * w, Math.random() * h, s, s);
+      }
+    }
+
+    // bordo tratteggiato ed etichetta, con il rosso fuori registro
+    ctx.strokeStyle = COLORS.cream;
+    ctx.lineWidth = 2;
+    ctx.setLineDash([9, 7]);
+    ctx.strokeRect(11, 11, w - 22, h - 22);
+    ctx.setLineDash([]);
+
+    ctx.save();
+    ctx.translate(w / 2, h / 2);
+    ctx.rotate(-0.055);
+    ctx.font = `${Math.min(w * 0.2, h * 0.42)}px Anton, Impact, sans-serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "alphabetic";
+    const m = ctx.measureText("GRATTA QUI");
+    const y = (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
+    ctx.fillStyle = COLORS.poppy;
+    ctx.fillText("GRATTA QUI", 4, y + 4);
+    ctx.fillStyle = COLORS.cream;
+    ctx.fillText("GRATTA QUI", 0, y);
+    ctx.restore();
+  }
+
+  function createScratch(canvas, onCleared) {
+    const ctx = canvas.getContext("2d");
+    const probe = Object.assign(document.createElement("canvas"), { width: 48, height: 32 });
+    const probeCtx = probe.getContext("2d", { willReadFrequently: true });
+    const fingers = new Map();       // pointerId -> ultimo punto: funziona anche con due dita
+    let w = 0, h = 0, lastCheck = 0, touched = false, done = false;
+
+    // Dipinge lo strato; se era già grattato (rotazione del telefono) conserva i segni.
+    function paint() {
+      if (done || !canvas.clientWidth) return;
+      let old = null;
+      if (touched) {
+        old = Object.assign(document.createElement("canvas"), { width: canvas.width, height: canvas.height });
+        old.getContext("2d").drawImage(canvas, 0, 0);
+      }
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalCompositeOperation = "source-over";
+      paintLayer(ctx, w, h);
+      if (old) {
+        ctx.globalCompositeOperation = "destination-in";
+        ctx.drawImage(old, 0, 0, w, h);
+      }
+    }
+
+    // Quota trasparente, letta su una copia ridotta: leggere tutto il canvas a ogni tocco farebbe scattare i telefoni lenti.
+    function cleared() {
+      probeCtx.clearRect(0, 0, probe.width, probe.height);
+      probeCtx.drawImage(canvas, 0, 0, probe.width, probe.height);
+      const { data } = probeCtx.getImageData(0, 0, probe.width, probe.height);
+      let alpha = 0;
+      for (let i = 3; i < data.length; i += 4) alpha += data[i];
+      return 1 - alpha / (255 * probe.width * probe.height);
+    }
+
+    function check(now) {
+      lastCheck = now;
+      if (!done && cleared() >= THRESHOLD) onCleared();
+    }
+
+    function rub(from, to) {
+      const size = Math.max(42, h * 0.19);
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.fillStyle = ctx.strokeStyle = "#000";
+      ctx.lineWidth = size;
+      ctx.lineCap = ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(from.x, from.y);
+      ctx.lineTo(to.x + 0.01, to.y);
+      ctx.stroke();
+      // briciole sul bordo: il segno non è mai perfettamente liscio
+      const crumbs = 2 + Math.hypot(to.x - from.x, to.y - from.y) / 5;
+      ctx.beginPath();
+      for (let i = 0; i < crumbs; i++) {
+        const t = Math.random(), a = Math.random() * Math.PI * 2, r = (size / 2) * (0.92 + Math.random() * 0.26);
+        const x = from.x + (to.x - from.x) * t + Math.cos(a) * r, y = from.y + (to.y - from.y) * t + Math.sin(a) * r;
+        const s = 0.8 + Math.random() * 2.6;
+        ctx.moveTo(x + s, y);
+        ctx.arc(x, y, s, 0, Math.PI * 2);
+      }
+      ctx.fill();
+    }
+
+    const point = (e, box) => ({ x: e.clientX - box.left, y: e.clientY - box.top });
+
+    canvas.addEventListener("pointerdown", (e) => {
+      if (done || (e.pointerType === "mouse" && e.button !== 0)) return;
+      e.preventDefault();
+      try { canvas.setPointerCapture(e.pointerId); } catch { /* il puntatore può essere già sparito */ }
+      const p = point(e, canvas.getBoundingClientRect());
+      fingers.set(e.pointerId, p);
+      touched = true;
+      rub(p, p);
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (done || !fingers.has(e.pointerId)) return;
+      e.preventDefault();
+      const box = canvas.getBoundingClientRect();
+      const steps = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+      for (const s of steps.length ? steps : [e]) {
+        const p = point(s, box);
+        rub(fingers.get(e.pointerId), p);
+        fingers.set(e.pointerId, p);
+      }
+      if (e.timeStamp - lastCheck > CHECK_EVERY) check(e.timeStamp);
+    });
+
+    const lift = (e) => { if (fingers.delete(e.pointerId)) check(e.timeStamp); };
+    canvas.addEventListener("pointerup", lift);
+    canvas.addEventListener("pointercancel", lift);
+    // cintura e bretelle per i Safari che ignorano touch-action
+    canvas.addEventListener("touchmove", (e) => e.preventDefault(), { passive: false });
+
+    return {
+      paint,
+      isTouched: () => touched,
+      sizeChanged: () => canvas.clientWidth !== w || canvas.clientHeight !== h,
+      fadeOut() {
+        done = true;
+        fingers.clear();
+        canvas.classList.add("is-gone");
+        setTimeout(() => canvas.remove(), calm ? 0 : 750);
+      },
+    };
+  }
+
+  /* ─────────── sblocco ─────────── */
+
+  function confetti(zone) {
+    if (calm) return;
+    const box = document.createElement("div");
+    box.className = "confetti";
+    box.setAttribute("aria-hidden", "true");
+    const { width, height } = zone.getBoundingClientRect();
+    for (let i = 0; i < 34; i++) {
+      const a = (i / 34) * Math.PI * 2 + Math.random() * 0.4;
+      const far = 0.45 + Math.random() * 0.5;
+      const piece = document.createElement("i");
+      piece.style.cssText =
+        `--x:${(Math.cos(a) * width * 0.52 * far).toFixed(0)}px;--y:${(Math.sin(a) * height * 0.7 * far - 26).toFixed(0)}px;` +
+        `--r:${(Math.random() * 900 - 450).toFixed(0)}deg;--d:${(Math.random() * 120).toFixed(0)}ms;` +
+        `--w:${(5 + Math.random() * 6).toFixed(0)}px;--h:${(8 + Math.random() * 9).toFixed(0)}px;--c:var(--${i % 2 ? "poppy" : "cobalt"})`;
+      box.append(piece);
+    }
+    zone.append(box);
+    setTimeout(() => box.remove(), 1900);
+  }
+
+  async function showFinale() {
+    const photo = finale.querySelector("img");
+    await Promise.all([
+      wait(calm ? 300 : 1900),       // il tempo di leggere il secondo nome
+      Promise.race([photo.decode().catch(() => {}), wait(4000)]),
+    ]);
+    finale.hidden = false;
+    finale.getBoundingClientRect();  // fissa lo stato iniziale, così la transizione parte
+    finale.classList.add("is-on");
+    finale.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+  }
+
+  function unlock(card, layer) {
+    if (unlocked.has(card)) return;
+    unlocked.add(card);
+    const prize = card.querySelector(".prize");
+    const viaButton = document.activeElement === card.querySelector(".fallback");
+    card.classList.add("is-unlocked");
+    prize.removeAttribute("aria-hidden");
+    if (viaButton) prize.focus({ preventScroll: true });
+    announce.textContent = "Sbloccato: " + prize.textContent.replace(/\s+/g, " ").trim();
+    confetti(card.querySelector(".scratch"));
+    if (layer) layer.fadeOut();
+    if (unlocked.size === cards.length) showFinale();
+  }
+
+  /* ─────────── avvio ─────────── */
+
+  const layers = new Map();
+  for (const card of cards) {
+    // prima il pulsante: deve funzionare anche se il canvas dà problemi
+    card.querySelector(".fallback").addEventListener("click", () => unlock(card, layers.get(card)));
+  }
+
+  const fonts = document.fonts
+    ? Promise.all([document.fonts.load("40px Anton", "GRATTA QUI"), document.fonts.load('700 11px "Space Mono"', "FLOWERS")]).catch(() => {})
+    : Promise.resolve();
+
+  Promise.race([fonts, wait(1500)]).then(() => {
+    for (const card of cards) {
+      if (unlocked.has(card)) continue;
+      const layer = createScratch(card.querySelector("canvas"), () => unlock(card, layer));
+      layers.set(card, layer);
+      layer.paint();
+      card.classList.add("is-armed");
+      new ResizeObserver(() => { if (layer.sizeChanged()) layer.paint(); }).observe(card.querySelector(".scratch"));
+    }
+    // font arrivati in ritardo: ridisegna l'etichetta, ma solo dove nessuno ha ancora grattato
+    fonts.then(() => { for (const layer of layers.values()) if (!layer.isTouched()) layer.paint(); });
+  });
+})();
+</script>
+</body>
+</html>
